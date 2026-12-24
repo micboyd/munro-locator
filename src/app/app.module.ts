@@ -6,12 +6,12 @@ import { CommonModule } from '@angular/common';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { NgModule } from '@angular/core';
 import { SharedModule } from './shared/shared.module';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 @NgModule({
 	declarations: [AppComponent],
 	imports: [BrowserModule, AppRoutingModule, AuthenticationModule, DashboardModule, CommonModule, SharedModule],
-	providers: [provideHttpClient()],
+	providers: [provideHttpClient(withXhr())],
 	bootstrap: [AppComponent],
 })
 export class AppModule {}

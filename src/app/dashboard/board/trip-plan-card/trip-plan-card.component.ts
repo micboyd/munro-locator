@@ -1,10 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 import { TripPlan } from '../../../shared/models/TripPlan/TripPlan';
 
 @Component({
     selector: 'app-trip-plan-card',
     templateUrl: './trip-plan-card.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class TripPlanCardComponent {

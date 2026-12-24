@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 
 import { AuthenticationService } from '../../../shared/services/authentication.service';
@@ -8,6 +8,7 @@ import { UserProfile } from '../../../shared/models/Profile/UserProfile';
 @Component({
     selector: 'app-edit-profile',
     templateUrl: './edit-profile.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class EditProfileComponent implements OnInit {

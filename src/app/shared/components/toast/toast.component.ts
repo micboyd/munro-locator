@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ToastService } from '../../services/toast.service';
 
 @Component({
     selector: 'app-toast',
     templateUrl: './toast.component.html',
     standalone: false,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
         .toast-slide-up {
             animation: toastSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;

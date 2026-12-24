@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { TripPlan } from '../../../shared/models/TripPlan/TripPlan';
 import { TripPlansService } from '../../../shared/services/trip-plans.service';
@@ -6,6 +6,7 @@ import { TripPlansService } from '../../../shared/services/trip-plans.service';
 @Component({
     selector: 'app-trip-plans',
     templateUrl: './trip-plans.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class TripPlansComponent implements OnInit {

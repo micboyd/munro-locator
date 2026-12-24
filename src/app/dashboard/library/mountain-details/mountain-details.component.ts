@@ -1,6 +1,6 @@
 import * as L from 'leaflet';
 
-import { AfterViewInit, Component, EventEmitter, Input, NgZone, OnDestroy, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, NgZone, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 
 import { Mountain } from '../../../shared/models/Mountains/Mountain';
 import { DriveResult, MapboxService } from '../../../shared/services/mapbox.service';
@@ -13,6 +13,7 @@ type ElevState  = 'loading' | 'success' | 'error';
 @Component({
     selector: 'app-mountain-details',
     templateUrl: './mountain-details.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class MountainDetailsComponent implements OnInit, AfterViewInit, OnDestroy {

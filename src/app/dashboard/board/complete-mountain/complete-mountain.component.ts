@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
 
@@ -12,6 +12,7 @@ import { ToastService } from '../../../shared/services/toast.service';
 @Component({
     selector: 'app-complete-mountain',
     templateUrl: './complete-mountain.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class CompleteMountainComponent implements OnInit, OnDestroy {

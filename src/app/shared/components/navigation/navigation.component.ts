@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ProfileService } from '../../../dashboard/profile/profile.service';
 import { UserProfile } from '../../models/Profile/UserProfile';
 
 @Component({
 	selector: 'app-navigation',
 	templateUrl: 'navigation.component.html',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class NavigationComponent {

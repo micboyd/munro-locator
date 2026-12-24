@@ -1,8 +1,9 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from "@angular/core";
+import { Component, EventEmitter, Input, OnChanges, Output, ChangeDetectionStrategy } from "@angular/core";
 
 @Component({
 	selector: "app-tabs",
 	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 	templateUrl: "./tabs.component.html",
 })
 export class TabsComponent implements OnChanges {

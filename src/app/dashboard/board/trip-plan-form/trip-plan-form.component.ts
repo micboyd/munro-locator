@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { TripPlan } from '../../../shared/models/TripPlan/TripPlan';
@@ -7,6 +7,7 @@ import { TripPlanRequest, TripPlansService } from '../../../shared/services/trip
 @Component({
     selector: 'app-trip-plan-form',
     templateUrl: './trip-plan-form.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class TripPlanFormComponent implements OnInit {

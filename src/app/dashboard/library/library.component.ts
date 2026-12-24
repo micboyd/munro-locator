@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { LibraryService, PaginatedResponse } from './library.service';
 import { Observable, Subject, forkJoin, map } from 'rxjs';
 import { catchError, distinctUntilChanged, finalize, switchMap, tap } from 'rxjs/operators';
@@ -16,6 +16,7 @@ type SortOption = 'height_desc' | 'height_asc';
     selector: 'app-library',
     templateUrl: './library.component.html',
     providers: [LibraryService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class LibraryComponent implements OnInit {

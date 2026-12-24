@@ -1,15 +1,16 @@
 import * as L from 'leaflet';
 
 import {
-    Component,
-    EventEmitter,
-    Input,
-    NgZone,
-    OnChanges,
-    OnDestroy,
-    OnInit,
-    Output,
-    SimpleChanges,
+  Component,
+  EventEmitter,
+  Input,
+  NgZone,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  Output,
+  SimpleChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { Mountain } from '../../models/Mountains/Mountain';
@@ -18,6 +19,7 @@ import { Mountain } from '../../models/Mountains/Mountain';
     selector: 'app-map',
     templateUrl: './map.component.html',
     styleUrls: ['./map.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class MapComponent implements OnInit, OnChanges, OnDestroy {

@@ -1,5 +1,5 @@
 import { ActivatedRoute, Router } from '@angular/router';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { AuthenticationService } from '../../shared/services/authentication.service';
 
@@ -8,6 +8,7 @@ type ConfirmState = 'loading' | 'success' | 'error' | 'no-token';
 @Component({
     selector: 'app-confirm',
     templateUrl: './confirm.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class ConfirmComponent implements OnInit {

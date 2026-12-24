@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { PlannedMountain } from '../../shared/models/Mountains/PlannedMountain';
 import { PlannedMountainsService } from '../../shared/services/planned-mountains.service';
@@ -6,6 +6,7 @@ import { PlannedMountainsService } from '../../shared/services/planned-mountains
 @Component({
     selector: 'app-weather-page',
     templateUrl: './weather-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class WeatherPageComponent implements OnInit {

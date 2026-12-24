@@ -62,7 +62,7 @@
 
                     <!-- Image -->
                     <div class="relative aspect-[7/5] overflow-hidden bg-neutral-100">
-                        <img [src]="pm.mountain?.imageUrl" [alt]="pm.mountain?.name"
+                        <img [src]="$safeNavigationMigration(pm.mountain?.imageUrl)" [alt]="$safeNavigationMigration(pm.mountain?.name)"
                             class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
 
                         <!-- Status badge -->
@@ -186,7 +186,7 @@
 
                     <!-- Image -->
                     <div class="relative aspect-[7/5] overflow-hidden bg-neutral-100">
-                        <img [src]="cm.mountain?.imageUrl" [alt]="cm.mountain?.name"
+                        <img [src]="$safeNavigationMigration(cm.mountain?.imageUrl)" [alt]="$safeNavigationMigration(cm.mountain?.name)"
                             class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
 
                         <!-- Status badge -->

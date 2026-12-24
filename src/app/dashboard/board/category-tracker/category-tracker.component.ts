@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { finalize } from 'rxjs/operators';
 
@@ -17,6 +17,7 @@ interface CategoryStat {
     selector: 'app-category-tracker',
     templateUrl: './category-tracker.component.html',
     standalone: false,
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [LibraryService],
 })
 export class CategoryTrackerComponent implements OnInit {

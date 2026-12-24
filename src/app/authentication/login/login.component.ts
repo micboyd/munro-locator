@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 
 import { AuthRequest } from '../../shared/models/Auth/AuthRequest';
@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 @Component({
 	selector: 'app-login',
 	templateUrl: './login.component.html',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class LoginComponent implements OnInit {

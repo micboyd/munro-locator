@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { AuthenticationService } from '../../shared/services/authentication.service';
 import { ProfileService } from './profile.service';
@@ -10,6 +10,7 @@ import { UserProfile } from '../../shared/models/Profile/UserProfile';
 @Component({
     selector: 'app-profile',
     templateUrl: './profile.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class ProfileComponent implements OnInit {

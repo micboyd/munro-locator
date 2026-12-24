@@ -1,5 +1,5 @@
 import { AbstractControl, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
 
 import { AuthenticationService } from '../../shared/services/authentication.service';
 
@@ -12,6 +12,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
 @Component({
     selector: 'app-register',
     templateUrl: './register.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class RegisterComponent {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Mountain } from '../../models/Mountains/Mountain';
 import { DriveResult, MapboxService } from '../../services/mapbox.service';
 
@@ -7,6 +7,7 @@ type State = 'loading' | 'success' | 'location-denied' | 'error';
 @Component({
     selector: 'app-drive-time',
     templateUrl: './drive-time.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class DriveTimeComponent implements OnInit {

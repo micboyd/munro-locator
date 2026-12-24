@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 import { Pagination } from '../../models/Shared/PaginatedCollection';
 
@@ -7,6 +7,7 @@ type PageItem = number | 'dots';
 @Component({
     selector: 'app-pager',
     templateUrl: './pager.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class PagerComponent {

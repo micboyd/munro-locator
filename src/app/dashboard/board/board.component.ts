@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subject, of } from 'rxjs';
 import { catchError, distinctUntilChanged, finalize, switchMap, tap } from 'rxjs/operators';
 
@@ -19,6 +19,7 @@ type CompletedSortOption = 'date_desc' | 'date_asc' | 'height_desc' | 'height_as
     selector: 'app-board',
     templateUrl: './board.component.html',
     providers: [DialogService],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class BoardComponent implements OnInit {

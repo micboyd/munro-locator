@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { HttpParams } from '@angular/common/http';
 
 import { Mountain } from '../../../shared/models/Mountains/Mountain';
@@ -10,6 +10,7 @@ import { TripPlansService } from '../../../shared/services/trip-plans.service';
     selector: 'app-trip-plan-detail',
     templateUrl: './trip-plan-detail.component.html',
     standalone: false,
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [LibraryService],
 })
 export class TripPlanDetailComponent implements OnInit, OnDestroy {

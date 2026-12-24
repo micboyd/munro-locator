@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { OpenMeteoResponse, WeatherService } from '../../services/weather.service';
 
 
@@ -15,6 +15,7 @@ type CardModel = {
 @Component({
 	selector: 'app-weather',
 	templateUrl: './weather.component.html',
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class WeatherComponent implements OnInit, OnChanges {

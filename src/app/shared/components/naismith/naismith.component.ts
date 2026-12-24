@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { Mountain } from '../../models/Mountains/Mountain';
 import { NaismithResult, NaismithService } from '../../services/naismith.service';
@@ -9,6 +9,7 @@ type State = 'loading' | 'success' | 'no-trailhead' | 'location-denied' | 'error
 @Component({
     selector: 'app-naismith',
     templateUrl: './naismith.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class NaismithComponent implements OnInit {

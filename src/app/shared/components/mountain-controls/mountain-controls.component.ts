@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 export interface SortOption {
     value: string;
@@ -8,6 +8,7 @@ export interface SortOption {
 @Component({
     selector: 'app-mountain-controls',
     templateUrl: './mountain-controls.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class MountainControlsComponent {
