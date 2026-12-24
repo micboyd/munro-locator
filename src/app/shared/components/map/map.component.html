@@ -1,40 +1,46 @@
 <div class="fixed inset-0 z-50 bg-black/60">
-    <div class="absolute inset-0 bg-white">
-        <!-- Close button -->
+  <div class="absolute inset-0 bg-white">
+    <!-- Close button -->
         <button type="button" (click)="onClose()" aria-label="Close map" class="absolute left-4 top-4 z-[1000] flex h-11 w-11 items-center justify-center
          rounded-full bg-black/70 text-white
          backdrop-blur-sm
          transition-all duration-200
          hover:bg-black hover:scale-105 active:scale-95 cursor-pointer">
-            <i class="fa-solid fa-xmark text-base"></i>
-        </button>
+      <i class="fa-solid fa-xmark text-base"></i>
+    </button>
 
-        <!-- Category filter chips -->
-        <div *ngIf="availableCategories.length > 0"
-            class="absolute top-4 left-1/2 z-[1000] -translate-x-1/2 flex items-center gap-2 overflow-x-auto max-w-[calc(100vw-120px)] px-1 pb-1 no-scrollbar">
-            <button type="button" (click)="setCategory(null)"
+    <!-- Category filter chips -->
+    @if (availableCategories.length > 0) {
+      <div
+        class="absolute top-4 left-1/2 z-[1000] -translate-x-1/2 flex items-center gap-2 overflow-x-auto max-w-[calc(100vw-120px)] px-1 pb-1 no-scrollbar">
+        <button type="button" (click)="setCategory(null)"
                 [class]="!selectedCategory
                     ? 'shrink-0 rounded-full bg-neutral-900 px-4 py-2 text-xs font-semibold text-white shadow-md transition'
                     : 'shrink-0 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-neutral-700 shadow-md backdrop-blur-sm transition hover:bg-white'">
-                All
-            </button>
-            <button *ngFor="let cat of availableCategories" type="button" (click)="setCategory(cat)"
+          All
+        </button>
+        @for (cat of availableCategories; track cat) {
+          <button type="button" (click)="setCategory(cat)"
                 [class]="selectedCategory === cat
                     ? 'shrink-0 rounded-full bg-neutral-900 px-4 py-2 text-xs font-semibold text-white shadow-md transition'
                     : 'shrink-0 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-neutral-700 shadow-md backdrop-blur-sm transition hover:bg-white'">
-                {{ cat }}
-            </button>
-        </div>
+            {{ cat }}
+          </button>
+        }
+      </div>
+    }
 
-        <!-- Map container -->
-        <div id="map-fullscreen" class="h-full w-full"></div>
+    <!-- Map container -->
+    <div id="map-fullscreen" class="h-full w-full"></div>
 
-        <!-- Loading overlay -->
-        <div *ngIf="loading" class="absolute inset-0 z-[999] grid place-items-center bg-white/70 backdrop-blur-sm">
-            <div class="flex flex-col items-center gap-3 rounded-2xl bg-white/90 px-6 py-4 shadow-lg">
-                <div class="h-10 w-10 animate-spin rounded-full border-4 border-gray-300 border-t-gray-900"></div>
-                <div class="text-sm font-medium text-gray-800">Loading mountains…</div>
-            </div>
+    <!-- Loading overlay -->
+    @if (loading) {
+      <div class="absolute inset-0 z-[999] grid place-items-center bg-white/70 backdrop-blur-sm">
+        <div class="flex flex-col items-center gap-3 rounded-2xl bg-white/90 px-6 py-4 shadow-lg">
+          <div class="h-10 w-10 animate-spin rounded-full border-4 border-gray-300 border-t-gray-900"></div>
+          <div class="text-sm font-medium text-gray-800">Loading mountains…</div>
         </div>
-    </div>
+      </div>
+    }
+  </div>
 </div>
