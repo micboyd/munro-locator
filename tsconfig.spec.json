@@ -10,6 +10,8 @@
   },
   "include": [
     "src/**/*.spec.ts",
+    "src/**/*.module.ts",
+    "src/test-setup.ts",
     "src/**/*.d.ts"
   ]
 }
